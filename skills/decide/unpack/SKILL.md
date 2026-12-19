@@ -40,7 +40,7 @@ In your first reply, give a short first draft from what the person has already s
 - **The real problem (my read):** the pain underneath the idea, stated as a problem, not a fix. "Add Slack alerts" becomes "people miss time-sensitive changes until it's too late."
 - **Who has it (my read):** a specific person in a specific moment. Never just "users."
 - **Evidence so far:** each item with its grade (step 2). If there is none, say "None yet."
-- **What has to be true:** the two or three assumptions that matter most.
+- **What has to be true:** the two or three assumptions that matter most, riskiest first. Label the first one "(riskiest)" so the person sees it even if they stop reading here. Use the same idea of risk as step 3: how bad it would be if it were wrong, weighed against how little evidence supports it.
 
 Then ask **at most three questions**, all in the same message, chosen because their answers would most change the recommendation. Good ones:
 
@@ -92,8 +92,10 @@ If the evidence points to a different problem or a different fix than the person
 Give one of three verdicts, with the reason in one or two lines:
 
 - **Ready to brief:** the problem is specific, the person who has it is named, and the riskiest assumption has at least Moderate evidence for it and nothing as strong against it.
-- **Ready, with a named risk:** the problem and person are clear, but the riskiest assumption is thin. Being wrong is cheap (small build, easy to undo), so build it and watch for that risk.
-- **Check first:** the problem is still fuzzy, or the riskiest assumption has no real evidence (or evidence against it) and being wrong would be expensive. Name the one check to do first.
+- **Ready, with a named risk:** the riskiest assumption is thin, or the problem is still partly your read, but being wrong is cheap: a small build (about a day or less) that's easy to undo. Build it, make the build the check, and name the risk to watch.
+- **Check first:** being wrong would be expensive (a bigger build, something hard to undo, or a risk to customers' data or trust), and the problem is still fuzzy or the riskiest assumption has no real evidence (or evidence against it). Name the one check to do first.
+
+**Choosing between the last two:** decide by what being wrong would cost, not by how thin the evidence is. If you call the build small and easy to undo, the verdict is "Ready, with a named risk", never "Check first".
 
 Never say "kill it" or "don't build this." If everything rests on a hunch, say exactly that and let the person decide.
 
@@ -103,9 +105,9 @@ Write it in the conversation using `templates/problem-brief.md`. Rules:
 
 - **One screen.** About 35 lines. Cut words, not sections. Leave out empty sections rather than writing "None."
 - **Keep the four kinds of statement apart.** Evidence (what we know), my read (problem, person, and assumptions are inference), recommendation, and your decisions.
-- **"Your decisions" holds only what the person explicitly said.** "I want this for coaches only" counts. Your suggestions never go there, even if they nodded along. If they choose to build despite a "Check first," record it plainly: "Decided to build before checking X." That's their call.
+- **"Your decisions" holds only what the person explicitly said.** "I want this for coaches only" counts. Your suggestions never go there, even if they nodded along. If they choose to build despite a "Check first," record it plainly: "Decided to build before checking X." That's their call. Skipping the questions is not a decision to build: record it only as "Skipped the questions and asked for the brief."
 - **Next step** is the single most useful thing to do now: the check, or the build brief.
-- **Build Brief prompt:** for "Ready to brief" and "Ready, with a named risk," end with a complete, ready-to-paste prompt that starts the build brief from this problem. It must work with no edits and no placeholders.
+- **Build Brief prompt:** for "Ready to brief" and "Ready, with a named risk," end with a complete, ready-to-paste prompt that starts the build brief from this problem. It must work with no edits and no placeholders. Any decisions it mentions must match Your decisions exactly; never add or upgrade one.
 - **No Build Brief prompt for "Check first."** The brief isn't ready until the check is done. Instead, the next step ends with: "When the check is done, say 'unpack this again' and tell me what you found, or say 'build it anyway' if you want to go ahead now." The re-run grades the new evidence and, if it's ready, writes the prompt then. "Build it anyway" records the decision under Your decisions and writes the prompt.
 
 ### 6. Offer to save (Claude Code only)
