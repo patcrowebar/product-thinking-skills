@@ -2,7 +2,7 @@
 
 **Diagnose before you prescribe.**
 
-A Claude skill that unpacks an idea before you build it. You bring "build X." It hands back the problem X is meant to solve, who has it, how solid the evidence is, which assumption could sink it, and whether it's ready to brief. About five minutes, one screen, and the decision stays yours.
+A Claude skill that unpacks an idea before you build it. You bring "build X." It hands back the problem X is meant to solve, who has it, how solid the evidence is, which assumption could sink it, a clear recommendation, and a build prompt. About five minutes, one screen, and the decision stays yours.
 
 Works in Claude chat and in Claude Code.
 
@@ -22,9 +22,9 @@ You walk into a doctor's office asking for a specific prescription. A good docto
 2. **Finds the real problem.** Restates your idea as the pain underneath it. "Add Slack alerts" becomes "people miss changes until it's too late."
 3. **Names who has it.** A specific person in a specific moment, not "users."
 4. **Grades the evidence.** Strong, Moderate, Weak or None, with where each piece came from. It never invents statistics.
-5. **Ranks the assumptions.** Riskiest first, with the cheapest way to check the riskiest one.
-6. **Recommends.** Ready to brief, Ready with a named risk, or Check first. It never tells you not to build.
-7. **Hands off.** Ends with a ready-to-paste prompt for writing a build brief.
+5. **Ranks the assumptions.** Riskiest first, with the one fact that would change its mind.
+6. **Recommends a call.** Build this, build this instead, or skip it for now, and how sure it is. You decide.
+7. **Always hands you a build prompt.** Whatever the call, you leave with something to paste. No homework.
 
 ## How it runs
 
@@ -56,7 +56,7 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 1. Think of a feature you've been meaning to build.
 2. Say: "Should I build <your feature>? Unpack this."
 3. Answer its questions, or say "just give me the brief."
-4. Read the verdict and the riskiest assumption.
+4. Read the call, how sure it is, and the riskiest assumption.
 
 ## Works best with Build Brief
 
@@ -68,7 +68,7 @@ If you downloaded the files instead of cloning the repo, tell Claude where the d
 | --- | --- |
 | `SKILL.md` | The instructions Claude follows |
 | `templates/problem-brief.md` | The problem brief format |
-| `examples/` | A full run ending in "Check first," a saved brief ending in "Ready, with a named risk," and a bad unpack with notes on why |
-| `evals/evals.json` | 13 test cases plus a short checklist every run must pass |
+| `examples/` | A full run ending in "Build this instead," a saved brief ending in "Build this," and a bad unpack with notes on why |
+| `evals/evals.json` | 15 test cases plus a short checklist every run must pass |
 
 Part of [Product Thinking Skills](../../../README.md). MIT license.

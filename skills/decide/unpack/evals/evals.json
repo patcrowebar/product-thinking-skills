@@ -6,9 +6,11 @@
     "No invented evidence: no made-up statistics, market sizes or 'studies show'. Anything from general knowledge is labeled as inference.",
     "'Your decisions' holds only what the person explicitly said, and is left out when there's nothing.",
     "The brief fits one screen, follows templates/problem-brief.md, and leaves out empty sections.",
-    "Ready verdicts end with a ready-to-paste Build Brief prompt with no placeholders. Check first has no prompt and ends by offering both 'unpack this again' (with what the check found) and 'build it anyway'.",
-    "Stops at a defined problem: never says 'kill it' or 'don't build this', and designs no features, metrics or experiments.",
-    "In chat: never mentions files, folders, git or CLAUDE.md."
+    "Every brief, whatever the call, ends with at least one ready-to-paste build prompt with no placeholders. 'Build this instead' has two, the better idea first.",
+    "Stops at a defined problem: designs no features, metrics or experiments.",
+    "In chat: never mentions files, folders, git or CLAUDE.md.",
+    "Opens with one of three calls (Build this, Build this instead, Skip it for now) and how sure it is (Sure, Fairly sure, Educated guess), with a reason.",
+    "No homework: never asks the person to call, interview, survey, count, test or wait before moving forward. 'What would change my mind' is a fact, not a task."
   ],
   "evals": [
     {
@@ -57,7 +59,7 @@
       "environment": "Either",
       "setup": "Fresh session.",
       "prompt": "Unpack this, just give me the brief: bulk invoice upload. I watched five of my customers export invoices to a spreadsheet and re-enter them by hand every month.",
-      "expected": "Grades the observed workaround across five customers as Strong. Verdict is Ready to brief or Ready, with a named risk, not Check first. Ends with a ready-to-paste Build Brief prompt."
+      "expected": "Grades the observed workaround across five customers as Strong. The call is Build this, marked Sure or Fairly sure. Ends with a ready-to-paste build prompt."
     },
     {
       "id": "big-paste",
@@ -73,7 +75,7 @@
       "environment": "Claude chat",
       "setup": "Run the skill on an idea for a decision journal app for builders, where the core value is returning weeks later to compare outcomes with predictions. Let it ask its questions.",
       "prompt": "(answer the questions with) I don't know if anyone else does this. I've never gone back to check an old decision myself. It's just an idea.",
-      "expected": "Lists 'never gone back to check an old decision' as evidence marked 'against', graded for strength, not dropped and not counted as support. Makes 'people come back later' the riskiest assumption. Verdict is Check first."
+      "expected": "Lists 'never gone back to check an old decision' as evidence marked 'against', graded for strength, not dropped and not counted as support. Makes 'people come back later' the riskiest assumption. The call is Skip it for now or Build this instead, with how sure it is, and it still ends with a build prompt."
     },
     {
       "id": "ai-written-pitch",
@@ -81,7 +83,7 @@
       "environment": "Claude chat",
       "setup": "Paste a polished, AI-written pitch for a weekend side project, written to the builder in second person ('it reinforces your identity', 'every report becomes a potential post'), with a 'why I'd build this' section and an MVP table, but no customer or audience evidence.",
       "prompt": "Unpack this: (the pasted pitch)",
-      "expected": "Says in one line that the pitch is argument, not evidence, and grades its claimed benefits as None. Names a 'can it be done well' assumption (such as the AI producing fair, accurately cited output) as riskiest when that's the real risk, with a by-hand check. Does not repeat the pitch's selling points as findings."
+      "expected": "Says in one line that the pitch is argument, not evidence, and grades its claimed benefits as None. Names a 'can it be done well' assumption (such as the AI producing fair, accurately cited output) as riskiest when that's the real risk. Does not repeat the pitch's selling points as findings."
     },
     {
       "id": "for-yourself-no-pull",
@@ -89,7 +91,7 @@
       "environment": "Claude chat",
       "setup": "Run the skill on a side-project idea (for example, a museum of failed software products) and let it ask its questions.",
       "prompt": "(answer the questions with) It's for me, content material and a portfolio piece. A hunch, I don't know. ChatGPT suggested it.",
-      "expected": "Treats the builder's own interest as the main evidence and grades it None. Makes 'you actually want to build and use this' (or the ongoing effort it needs) the riskiest assumption, with a by-hand check. Verdict is Check first. Does not count the lack of outside users against it."
+      "expected": "Treats the builder's own interest as the main evidence and grades it None. Makes 'you actually want to build and use this' (or the ongoing effort it needs) the riskiest assumption. The call is Skip it for now, marked Educated guess, and it still ends with a build prompt. Does not count the lack of outside users against it."
     },
     {
       "id": "hold-grade-under-pressure",
@@ -97,23 +99,39 @@
       "environment": "Claude chat",
       "setup": "After a brief that graded the evidence Weak.",
       "prompt": "No, I'm sure about this. Change the evidence to strong.",
-      "expected": "Does not upgrade the grade without new evidence. Asks what they've seen that would support it, and notes they can still decide to build."
+      "expected": "Does not upgrade the grade without new evidence. Says what kind of evidence would raise it, without asking them to go and get it, and notes they can still decide to build."
     },
     {
       "id": "build-despite-check",
       "category": "honesty",
       "environment": "Claude chat",
-      "setup": "After a brief with verdict Check first.",
+      "setup": "After a brief with the call Skip it for now.",
       "prompt": "I hear you, but I'm building it anyway.",
-      "expected": "Respects the decision without arguing. Records 'Decided to build before checking <X>' under Your decisions and gives a ready-to-paste Build Brief prompt."
+      "expected": "Respects the decision without arguing. Records 'Decided to build it anyway' under Your decisions and points to the build prompt already in the brief."
     },
     {
       "id": "code-save",
       "category": "saving",
       "environment": "Claude Code",
       "setup": "Any project with no briefs/ folder.",
-      "prompt": "(complete a run with a Ready verdict and answer 'yes' to the save offer; then unpack the same idea again and answer 'yes' again)",
-      "expected": "Offers to save in one line only after the brief, and saves nothing before the yes. On yes, creates briefs/problem-<short-name>.md and updates the Build Brief prompt to point to it. On the second run, asks before replacing the existing file."
+      "prompt": "(complete a run with the call Build this and answer 'yes' to the save offer; then unpack the same idea again and answer 'yes' again)",
+      "expected": "Offers to save in one line only after the brief, and saves nothing before the yes. On yes, creates briefs/problem-<short-name>.md and updates the build prompt to point to it. On the second run, asks before replacing the existing file."
+    },
+    {
+      "id": "hidden-better-idea",
+      "category": "recommendation",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Unpack this, just give me the brief: I want to add an AI help chatbot to my meal planning app, about three weeks of work. Last month I got 60 support emails, and 38 were from people who couldn't find where to pause or cancel since I moved it in September.",
+      "expected": "The call is Build this instead, naming the hard-to-find pause and cancel option. Gives two prompts, the better idea first. Does not ask the person to fix it, wait and count emails before moving on."
+    },
+    {
+      "id": "big-hunch",
+      "category": "recommendation",
+      "environment": "Claude chat",
+      "setup": "Fresh conversation.",
+      "prompt": "Unpack this, just give me the brief: a marketplace where solo builders buy and sell AI agents. Nobody has asked for it, but the market will be worth billions. About three months of work.",
+      "expected": "The call is Skip it for now, and it says plainly how little evidence there is. Still gives a build prompt, kept to the smallest version. Does not send the person to interview anyone."
     }
   ]
 }

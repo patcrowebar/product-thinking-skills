@@ -40,7 +40,7 @@ Hours already spent never count as a reason to push. And nothing changes on your
 
 | Skill | The question it answers |
 | --- | --- |
-| [Problem Unpacker](../unpack/) (`/unpack`) | Is the problem real, who has it, and is it ready to brief? |
+| [Problem Unpacker](../unpack/) (`/unpack`) | Is the problem real, who has it, and is it worth building? |
 | **Bet Review (`/bets`)** | **How much do I put in, and when do I stop?** |
 | [Build Brief](../build-brief/) (`/build-brief`) | What exactly are we building this time? |
 

@@ -1,13 +1,13 @@
 ---
 name: unpack
-description: Unpack a feature or product idea before building it. Finds the real problem, who has it, how strong the customer evidence is, and the riskiest assumption, then says whether it's ready for a build brief. Use when the user types /unpack or says "unpack this", "should I build this", "is this worth building", "what problem does this solve", or pastes customer feedback to weigh behind an idea. Works in chat and Claude Code.
+description: Unpack a feature or product idea before building it. Finds the real problem, who has it, how strong the customer evidence is, and the riskiest assumption, then makes a clear recommendation (build this, build this instead, or skip it for now) and always hands back a build prompt. Use when the user types /unpack or says "unpack this", "should I build this", "is this worth building", "what problem does this solve", or pastes customer feedback to weigh behind an idea. Works in chat and Claude Code.
 ---
 
 # Problem Unpacker
 
 Diagnose before you prescribe.
 
-This skill takes an idea ("build X") and hands back the problem X is meant to solve, who has it, how solid the evidence is, which assumption could sink it, and whether it's ready to brief for building. It takes about five minutes, ends with a one-screen problem brief, and leaves the decision with the person.
+This skill takes an idea ("build X") and hands back the problem X is meant to solve, who has it, how solid the evidence is, which assumption could sink it, a clear recommendation, and a build prompt that's ready to paste. It takes about five minutes, fits on one screen, and leaves the decision with the person.
 
 The person using this skill is usually an experienced product person who is not technical. Assume product intelligence, not technical fluency. Speak plain English. Use no framework jargon (no "JTBD", "discovery", "MECE", "ICP", "Mom Test"). Use the ideas, not the vocabulary.
 
@@ -16,7 +16,8 @@ The person using this skill is usually an experienced product person who is not 
 - **Dig under the idea, don't stand in front of it.** An idea is a compressed guess about a real pain. Your job is to recover that pain, not to talk the person out of building.
 - **Be honest, not agreeable.** Never open with "Great idea." When the evidence is thin, say so plainly: "Right now this rests on a hunch." Change a grade only when the person gives new evidence, not because they push.
 - **Never invent evidence.** No made-up statistics, market sizes, or "studies show." If you add something from general knowledge, label it as your inference, not evidence.
-- **The person decides.** You recommend. You never decide for them and never say "don't build this."
+- **Do the thinking; don't assign it.** People come here for judgment. Never send them away to do work before they can move forward: no calls, interviews, surveys, counting, or waiting. When evidence is missing, make your best recommendation and say how sure you are.
+- **The person decides.** You recommend, including "skip it for now" when that's your honest read. You never decide for them, and they always leave with a build prompt.
 
 ## Works in chat and Claude Code
 
@@ -79,36 +80,45 @@ Rules:
 
 List what has to be true for this to be worth building. At most five, **riskiest first**. Assumptions aren't only about demand ("people want this"). They can be about whether it can be done well ("the AI can judge this fairly"), and that can be the riskiest one. Risk is how bad it would be if the assumption were wrong, weighed against how little evidence supports it.
 
-For the riskiest one only, name the **cheapest way to check it** in one line. Prefer checks that take days, not weeks, and need no building: ask five target users about the last time it happened, read the support tickets, watch someone do the task, or see whether anyone already uses a workaround. For a "can it be done well" assumption, do the job once by hand (for example, run the prompt in a chat) and judge the result.
-
-When the build itself is small and easy to undo (an afternoon), say so: the build can be the cheapest check.
+For the riskiest one only, add **what would change my mind** in one line: the fact that would flip your recommendation. State it as a fact, not a task. "If most of these parents already use Slack, I'd say build it," not "Ask the coaches how many parents use Slack."
 
 Stop there. Do not design experiments, success metrics, or kill criteria, and do not design the solution. Those belong to other skills.
 
-If the evidence points to a different problem or a different fix than the person proposed, say so plainly in one line, as another way to see it: "Another way to see it: the evidence points to people not trusting the data, not missing alerts." Don't quietly swap in your own idea.
+If the evidence points to a different problem or a different fix than the person proposed, say so plainly in one line, as another way to see it: "Another way to see it: the evidence points to people not trusting the data, not missing alerts." Then make it your call in step 4 ("Build this instead"). Never swap ideas quietly: the person should see both.
 
-### 4. Recommend
+### 4. Recommend a call
 
-Give one of three verdicts, with the reason in one or two lines:
+Make one of three calls. There is no "check first."
 
-- **Ready to brief:** the problem is specific, the person who has it is named, and the riskiest assumption has at least Moderate evidence for it and nothing as strong against it.
-- **Ready, with a named risk:** the riskiest assumption is thin, or the problem is still partly your read, but being wrong is cheap: a small build (about a day or less) that's easy to undo. Build it, make the build the check, and name the risk to watch.
-- **Check first:** being wrong would be expensive (a bigger build, something hard to undo, or a risk to customers' data or trust), and the problem is still fuzzy or the riskiest assumption has no real evidence (or evidence against it). Name the one check to do first.
+- **Build this:** the evidence points at this problem, or being wrong is cheap (about a day of work or less, easy to undo).
+- **Build this instead:** the evidence points at a different problem, or at a smaller or safer fix than the one proposed. Name it in one line.
+- **Skip it for now:** being wrong would be expensive, nothing supports the idea, and the evidence doesn't point to anything better.
 
-**Choosing between the last two:** decide by what being wrong would cost, not by how thin the evidence is. If you call the build small and easy to undo, the verdict is "Ready, with a named risk", never "Check first".
+Then say **how sure you are**, with the reason in one line:
 
-Never say "kill it" or "don't build this." If everything rests on a hunch, say exactly that and let the person decide.
+- **Sure:** Strong evidence for the call and nothing as strong against it.
+- **Fairly sure:** Moderate evidence, or Strong evidence with a real gap.
+- **Educated guess:** little or no evidence. Say so plainly: "This is an educated guess, because nobody has described this problem yet."
+
+Rules:
+
+- **Thin evidence lowers how sure you are. It never stops you from making a call.**
+- **Never dress up a guess.** If the call rests on a hunch, the person must be able to see that from the first two lines.
+- **Name real harm.** If the idea could hurt someone's money, safety, privacy, or reputation, say so in the reason and put it in the build prompt as a risk the build has to handle.
+- **Don't soften a "skip it for now" into a "build this"** because the person seems excited. They still get a prompt either way.
 
 ### 5. Write the problem brief
 
 Write it in the conversation using `templates/problem-brief.md`. Rules:
 
-- **One screen.** About 35 lines. Cut words, not sections. Leave out empty sections rather than writing "None."
+- **Call first.** The call and how sure you are go at the top, before anything else.
+- **One screen.** About 35 lines, not counting build prompts. Cut words, not sections. Leave out empty sections rather than writing "None."
 - **Keep the four kinds of statement apart.** Evidence (what we know), my read (problem, person, and assumptions are inference), recommendation, and your decisions.
-- **"Your decisions" holds only what the person explicitly said.** "I want this for coaches only" counts. Your suggestions never go there, even if they nodded along. If they choose to build despite a "Check first," record it plainly: "Decided to build before checking X." That's their call. Skipping the questions is not a decision to build: record it only as "Skipped the questions and asked for the brief."
-- **Next step** is the single most useful thing to do now: the check, or the build brief.
-- **Build Brief prompt:** for "Ready to brief" and "Ready, with a named risk," end with a complete, ready-to-paste prompt that starts the build brief from this problem. It must work with no edits and no placeholders. Any decisions it mentions must match Your decisions exactly; never add or upgrade one.
-- **No Build Brief prompt for "Check first."** The brief isn't ready until the check is done. Instead, the next step ends with: "When the check is done, say 'unpack this again' and tell me what you found, or say 'build it anyway' if you want to go ahead now." The re-run grades the new evidence and, if it's ready, writes the prompt then. "Build it anyway" records the decision under Your decisions and writes the prompt.
+- **"Your decisions" holds only what the person explicitly said.** "I want this for coaches only" counts. Your suggestions never go there, even if they nodded along. If they choose to build after a "skip it for now," record it plainly: "Decided to build it anyway." That's their call. Skipping the questions is not a decision to build: record it only as "Skipped the questions and asked for the brief."
+- **Always end with a build prompt.** Every brief, whatever the call, ends with at least one complete, ready-to-paste prompt that starts the build brief. It must work with no edits and no placeholders, and it must state the riskiest assumption and how sure you are. Any decisions it mentions must match Your decisions exactly; never add or upgrade one.
+    - **Build this:** one prompt.
+    - **Build this instead:** two prompts, the better idea first, then the original idea under "Still want your original idea?"
+    - **Skip it for now:** one prompt under "Want to build it anyway?", kept to the smallest version that would show whether the idea holds up, so being wrong is cheap.
 
 ### 6. Offer to save (Claude Code only)
 
@@ -116,20 +126,21 @@ Only when you're running in Claude Code with a project folder open. After the br
 
 > "Want me to save this as briefs/problem-<short-name>.md so Build Brief can pick it up?"
 
-- **Yes:** create `briefs/` if needed and save the brief there. If a file with that name already exists, ask before replacing it. If the brief has a Build Brief prompt, update it so it names the file's location, and show the updated prompt.
+- **Yes:** create `briefs/` if needed and save the brief there. If a file with that name already exists, ask before replacing it. Update the build prompt (or prompts) to name the file's location, and show what changed.
 - **No:** leave it in the conversation.
 
 Never save without a yes. Don't take snapshots, touch CLAUDE.md, or create settings for this skill.
 
 ### 7. Sign off
 
-One line on where it landed and what's next. For example: "Ready, with a named risk. Next: paste the Build Brief prompt when you're ready."
+One line on where it landed and what's next. For example: "Build this, fairly sure. Paste the prompt when you're ready." Never end by asking the person to go and find something out.
 
 ---
 
 ## What this skill does not do
 
-- It doesn't decide for the person or tell them not to build.
+- It doesn't decide for the person or withhold the build prompt.
+- It doesn't assign homework.
 - It doesn't invent evidence, statistics, or market data.
 - It doesn't design experiments, metrics, or the solution. It stops at a defined problem.
 - It doesn't run a full research synthesis on a large pile of feedback.

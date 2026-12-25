@@ -1,6 +1,6 @@
 # Example of a bad unpack (and why)
 
-This is what most people get when they ask an AI "should I build Slack alerts for schedule changes?" It sounds thorough, but it pushes the builder into a build with nothing underneath it. Compare it with `good-check-first.md`, which handles the same idea.
+This is what most people get when they ask an AI "should I build Slack alerts for schedule changes?" It sounds thorough, but it pushes the builder into a build with nothing underneath it. Compare it with `good-build-instead.md`, which handles the same idea.
 
 ---
 
@@ -38,8 +38,8 @@ This is what most people get when they ask an AI "should I build Slack alerts fo
 2. **It invents evidence.** "68% of parents" is made up. Slack's user count and a competitor's feature are not evidence that *these* families have *this* problem. The only real evidence (two coaches asked) is buried and treated the same as the fabrications.
 3. **The "problem" is just the solution reworded.** "Users need notifications" restates the idea. It never asks whether families actually miss changes, or whether the real pain is the coach's busywork.
 4. **"Users" is not a person.** "Busy parents, coaches, and players" is everyone, which means it's no one.
-5. **Every assumption is treated as equal.** Nothing is ranked, and the one that would sink the idea (families don't use Slack) gets no check.
-6. **It decides for the builder.** "Build it!" plus a feature list skips the person's judgment and jumps straight to a solution design that isn't its job.
+5. **Every assumption is treated as equal.** Nothing is ranked, and the one that would sink the idea (families don't use Slack) gets no mention.
+6. **It decides for the builder.** "Build it!" with no sign of how sure it is, plus a feature list, skips the person's judgment and jumps straight to a solution design that isn't its job.
 7. **It buries the person in questions.** Seven questions, most of them irrelevant to the decision. The good version asks three, each picked because the answer would change the recommendation.
 8. **It uses jargon.** "Jobs to be done" and "TAM" add vocabulary, not insight.
-9. **There's no clear next step.** No verdict, no single check, no ready-to-paste prompt for the build brief.
+9. **There's no clear next step.** No reasoned call, no word on how sure it is, and no ready-to-paste build prompt.
