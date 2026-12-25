@@ -1,4 +1,4 @@
-# Example: a brief that ends in "Ready, with a named risk" (Claude Code, saved)
+# Example: a brief that ends in "Build this" (Claude Code, saved)
 
 A builder pasted six support emails and said: "Customers keep asking for CSV export. Unpack this, just give me the brief." So Claude skipped the questions and went straight to the brief.
 
@@ -6,7 +6,10 @@ A builder pasted six support emails and said: "Customers keep asking for CSV exp
 
 # Problem brief: CSV export of practice schedules
 
-2026-11-27 · Verdict: Ready, with a named risk
+2026-11-27
+
+**My call: Build this**
+**How sure I am: Fairly sure**, because four admins already retype the schedule by hand, but nobody has said what format the league takes.
 
 ## The real problem (my read)
 Club administrators have to get the season schedule into their own spreadsheet to share it with the league and other clubs, and today they retype it.
@@ -22,22 +25,17 @@ Skimmed six support emails; pulled out three distinct items.
 
 ## What has to be true (riskiest first)
 1. A plain CSV is what they need, not a direct link to the league's system (evidence: weak; no one said what format the league takes)
-   Cheapest check: the build is an afternoon and easy to undo, so ship it and ask the four admins whether it replaced the retyping.
 2. Admins, not coaches, are the ones who need it (evidence: strong)
 3. The schedule fields they retype are the ones the app already stores (evidence: moderate)
 
-## Recommendation
-Ready, with a named risk because the workaround is well evidenced, the build is small, and the main risk (they really need a league integration) is cheap to discover after shipping.
+**What would change my mind:** if the league only accepts entries typed into its own system, a file export wouldn't end the retyping.
 
 ## Your decisions
 - Admins only for now, not coaches (you said so)
 
-## Next step
-Write the build brief.
-
-## Build Brief prompt
+## Build prompt
 ```
-Read briefs/problem-csv-export.md, then write a build brief for it: a CSV export of the season schedule for club administrators, so they stop retyping it into spreadsheets. Riskiest assumption to watch: a plain CSV is enough and they don't need a direct league integration. Decision: admins only, not coaches. Keep it small and include non-goals.
+Read briefs/problem-csv-export.md, then write a build brief for it: a CSV export of the season schedule for club administrators, so they stop retyping it into spreadsheets. Riskiest assumption to watch: a plain CSV is enough and they don't need a direct league integration. How sure this is: fairly sure. The problem is well evidenced, the format isn't. Decision: admins only, not coaches. Keep it small and include non-goals.
 ```
 
 ---
@@ -46,4 +44,4 @@ Read briefs/problem-csv-export.md, then write a build brief for it: a CSV export
 
 **Builder:** yes
 
-**Claude:** Saved to briefs/problem-csv-export.md, and the prompt above already points to it. Ready, with a named risk. Next: paste the Build Brief prompt when you're ready.
+**Claude:** Saved to briefs/problem-csv-export.md, and the prompt above already points to it. Build this, fairly sure. Paste the prompt when you're ready.

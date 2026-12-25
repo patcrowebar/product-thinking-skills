@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 (2026-12-25)
+
+Check first is gone. When the evidence was thin and the build was big, the old version held back the build prompt and sent you off to do more work. That's homework, and you came for a recommendation. Now you get a call and a build prompt every time.
+
+- Three new calls replace the old verdicts: Build this, Build this instead, or Skip it for now. "Ready to brief", "Ready, with a named risk" and "Check first" are retired.
+- Every call says how sure it is: Sure, Fairly sure or Educated guess, with the reason in one line. Thin evidence makes it less sure. It doesn't stop it from making a call.
+- Every brief ends with a build prompt. "Build this instead" gives you two, the better idea first, then your original. "Skip it for now" gives you one for the smallest version, in case you want to build it anyway.
+- No homework. "Cheapest check" is replaced by "What would change my mind", which is a fact, not a task.
+- The call now sits at the top of the brief, before anything else.
+- Two new examples replace the two that showed the old verdicts. Two new test cases bring the total to 15.
+
+Tested on five ideas: the old version cleared the bar on 2 of 5, and this one cleared it on 5 of 5. Claude wrote the fix, ran it and judged it, on ideas it had already seen, so that's a good sign and not proof. The golden dataset scores under 1.1.0 belong to the old version. I haven't rerun those cases on this one yet.
+
 ## 1.1.0 (2026-12-19)
 
 Three fixes found by running /unpack against a golden dataset: test cases with written pass/fail criteria, each run three times in a fresh session. Five runs (R1 to R5), one change per run.

@@ -44,7 +44,7 @@ All eight are v1 and in testing. Each one is safe to use on its own.
 
 | Skill | Stage | What it does | Works in |
 | --- | --- | --- | --- |
-| [Problem Unpacker](skills/decide/unpack/) (`/unpack`) | Decide | Finds the real problem behind an idea, who has it, how strong the evidence is and the riskiest assumption, then says whether it's ready to brief | Claude chat and Claude Code |
+| [Problem Unpacker](skills/decide/unpack/) (`/unpack`) | Decide | Finds the real problem behind an idea, who has it, how strong the evidence is and the riskiest assumption, then recommends a call (build this, build this instead, or skip it for now) and always gives you a build prompt | Claude chat and Claude Code |
 | [Teardown](skills/decide/teardown/) (`/teardown`) | Decide | Coaches you through tearing down a competitor's product: labels what you saw versus what you're guessing, tests rival explanations, and recommends whether to change or keep your own approach | Claude chat and Claude Code |
 | [Bet Review](skills/decide/bets/) (`/bets`) | Decide | Decides how much to put into a bet and when to stop: a bet card with stop rules before you start, then Push, Park or Kill across all your open bets | Claude chat and Claude Code |
 | [Build Brief](skills/decide/build-brief/) (`/build-brief`) | Decide | Turns a defined problem into a one-screen assignment for an AI coding tool: what to build, what done looks like, what's not in this build, and who decided what | Claude chat and Claude Code |

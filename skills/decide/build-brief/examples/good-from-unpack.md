@@ -1,10 +1,10 @@
 # Example: a brief picked up from Problem Unpacker (Claude Code, saved)
 
-A builder ran Problem Unpacker on "CSV export," got "Ready, with a named risk," and saved the problem brief. They paste the Build Brief prompt it wrote. This shows the whole run: reading the problem brief, the project look, the draft with two questions, the answers, the brief, and the save.
+A builder ran Problem Unpacker on "CSV export," got "Build this," fairly sure, and saved the problem brief. They paste the Build Brief prompt it wrote. This shows the whole run: reading the problem brief, the project look, the draft with two questions, the answers, the brief, and the save.
 
 ---
 
-**Builder:** Read briefs/problem-csv-export.md, then write a build brief for it: a CSV export of the season schedule for club administrators, so they stop retyping it into spreadsheets. Riskiest assumption to watch: a plain CSV is enough and they don't need a direct league integration. Decision: admins only, not coaches. Keep it small and include non-goals.
+**Builder:** Read briefs/problem-csv-export.md, then write a build brief for it: a CSV export of the season schedule for club administrators, so they stop retyping it into spreadsheets. Riskiest assumption to watch: a plain CSV is enough and they don't need a direct league integration. How sure this is: fairly sure. The problem is well evidenced, the format isn't. Decision: admins only, not coaches. Keep it small and include non-goals.
 
 **Claude:**
 
